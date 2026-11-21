@@ -98,3 +98,12 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
     def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
         self.node_id: str = node_id
         self.dt_sec: float = max(dt_sec, 1e-5)
+        self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 3.048000
+        self.tolerance_band: float = 0.000400
+        self.state_vector = L2SouthernHaloStateKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[3.048000, 0.0, 0.457200, 1.0],
+            covariance_diag=[0.000400, 0.000200, 0.000320, 0.01],
+        )
+        self._telemetry_window: List[float] = []
