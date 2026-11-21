@@ -94,3 +94,4 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
     Production solver for L2SouthernHaloState (PrimaryEquilibriumSolver).
     Enforces CR3BPJacobiIntegralConstant (coeff=3.0520e+00)
     """
+
