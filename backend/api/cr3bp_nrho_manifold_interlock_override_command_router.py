@@ -107,3 +107,4 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
             covariance_diag=[0.000400, 0.000200, 0.000320, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
