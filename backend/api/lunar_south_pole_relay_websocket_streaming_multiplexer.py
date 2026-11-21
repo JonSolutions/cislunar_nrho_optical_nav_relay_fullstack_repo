@@ -203,3 +203,5 @@ class ShackletonRimGroundLinkPrimaryEquilibriumSolverM12:
             self.state_vector.consecutive_fault_ticks += 1
             if self.state_vector.consecutive_fault_ticks >= 3:
                 self.state_vector.regime = ShackletonRimGroundLinkState.INTERLOCK_SCRAM_LATCHED
+            else:
+                self.state_vector.regime = ShackletonRimGroundLinkState.HIGH_GRADIENT_DAMPING
