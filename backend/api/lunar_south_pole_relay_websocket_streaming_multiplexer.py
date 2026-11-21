@@ -191,3 +191,15 @@ class ShackletonRimGroundLinkPrimaryEquilibriumSolverM12:
             "posterior_estimate": round(upd_x0, 7),
             "posterior_velocity": round(upd_x1, 7),
             "innovation_residual": round(innovation_y, 7),
+            "kalman_gain": round(kalman_gain_k0, 7),
+            "mahalanobis_distance": round(mahalanobis_dist, 7),
+            "covariance_trace": round(self.state_vector.covariance_trace(), 8),
+            "regime": self.state_vector.regime.value,
+            "audit_seq": self._audit_counter,
+        }
+
+    def _transition_operational_regime(self, m_dist: float, redundant_ok: bool) -> None:
+        if not redundant_ok or m_dist > 6.5:
+            self.state_vector.consecutive_fault_ticks += 1
+            if self.state_vector.consecutive_fault_ticks >= 3:
+                self.state_vector.regime = ShackletonRimGroundLinkState.INTERLOCK_SCRAM_LATCHED
