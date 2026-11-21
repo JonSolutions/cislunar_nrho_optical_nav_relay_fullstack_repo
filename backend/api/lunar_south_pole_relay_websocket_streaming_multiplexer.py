@@ -178,3 +178,16 @@ class ShackletonRimGroundLinkPrimaryEquilibriumSolverM12:
         self._residual_window.append(mahalanobis_dist)
         if len(self._residual_window) > 128:
             self._residual_window.pop(0)
+        self.state_vector.integrated_lyapunov_energy = round(
+            0.92 * self.state_vector.integrated_lyapunov_energy + 0.08 * mahalanobis_d2, 8
+        )
+        self._transition_operational_regime(mahalanobis_dist, frame.redundant_channel_ok)
+        self._audit_counter += 1
+        return {
+            "status": "CONVERGED",
+            "node_id": self.node_id,
+            "primary_metric": "elevation_mask_deg",
+            "secondary_metric": "multipath_fade_db",
+            "posterior_estimate": round(upd_x0, 7),
+            "posterior_velocity": round(upd_x1, 7),
+            "innovation_residual": round(innovation_y, 7),
