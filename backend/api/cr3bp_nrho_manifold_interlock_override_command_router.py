@@ -14,7 +14,7 @@ import math
 import os
 import statistics
 import time
-
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -49,4 +49,36 @@ class L2SouthernHaloStateFrame:
     allan_deviation_1d: float
     harmonic_distortion_ratio: float
     ambient_stress_factor: float
-    
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.jacobi_constant_cj) or math.isinf(self.jacobi_constant_cj):
+            violations.append("jacobi_constant_cj_non_finite")
+        if math.isnan(self.perilune_altitude_km) or math.isinf(self.perilune_altitude_km):
+            violations.append("perilune_altitude_km_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
+        if self.ambient_stress_factor <= 0.0:
+            violations.append("ambient_stress_factor_non_positive")
+        return (len(violations) == 0, violations)
+
+    def compute_normalized_deviation(self) -> float:
+        delta_a = abs(self.jacobi_constant_cj - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
+        delta_b = abs(self.point_ahead_urad - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
+        weighted = 0.62 * delta_a + 0.38 * delta_b
+        return round(weighted * (1.0 + 0.25 * self.harmonic_distortion_ratio), 8)
+
+
+@dataclass
+class L2SouthernHaloStateKalmanStateVector:
+    epoch_ms: int
+    state_estimate: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 0.0])
+    covariance_diag: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 1.0])
+    innovation_history: List[float] = field(default_factory=list)
+    integrated_lyapunov_energy: float = 0.0
+    consecutive_fault_ticks: int = 0
+    regime: L2SouthernHaloStateState = L2SouthernHaloStateState.COLD_STANDBY
+
