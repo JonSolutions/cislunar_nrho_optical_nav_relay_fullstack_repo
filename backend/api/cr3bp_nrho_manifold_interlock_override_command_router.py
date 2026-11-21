@@ -84,3 +84,11 @@ class L2SouthernHaloStateKalmanStateVector:
 
     def covariance_trace(self) -> float:
         return float(sum(max(c, 1e-12) for c in self.covariance_diag))
+
+    def spectral_condition_proxy(self) -> float:
+        clean = [max(c, 1e-12) for c in self.covariance_diag]
+        return float(max(clean) / min(clean))
+
+class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
+    """
+    Production solver for L2SouthernHaloState (PrimaryEquilibriumSolver).
