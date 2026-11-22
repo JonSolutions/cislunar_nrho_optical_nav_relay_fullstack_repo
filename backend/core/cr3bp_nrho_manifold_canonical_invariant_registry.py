@@ -16,3 +16,6 @@ import statistics
 import time
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("cislunar_nrho_.core.cr3bp_nrho_manif")
