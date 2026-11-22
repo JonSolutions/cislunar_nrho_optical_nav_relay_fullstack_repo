@@ -37,3 +37,13 @@ class XenonHallEffectThrusterState(str, Enum):
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
+
+@dataclass(frozen=True)
+class XenonHallEffectThrusterFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    specific_impulse_sec: float
+    discharge_anode_amp: float
+    cr_reflectivity_coeff: float
+    light_time_owlt_sec: float
