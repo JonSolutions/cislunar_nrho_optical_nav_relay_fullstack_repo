@@ -20,3 +20,4 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 LOGGER = logging.getLogger("cislunar_nrho_.core.cr3bp_nrho_manif")
 
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
