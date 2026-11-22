@@ -53,3 +53,4 @@ class XenonHallEffectThrusterFrame:
 
     def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
         violations: List[str] = []
+        if self.timestamp_ms <= 0:
