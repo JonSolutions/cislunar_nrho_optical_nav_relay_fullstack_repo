@@ -22,3 +22,5 @@ LOGGER = logging.getLogger("cislunar_nrho_.core.cr3bp_nrho_manif")
 
 SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
 PRIMARY_LAW_COEFF: float = 3.05200000e+00
+SECONDARY_LAW_COEFF: float = 9.45000000e+00
+NOMINAL_BASELINE_A: float = 3.048000
