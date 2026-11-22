@@ -1,0 +1,25 @@
+"""
+Domain: Cislunar NRHO Halo Orbit Stationkeeping, Optical Navigation & Deep-Space Laser Relay
+Module: core.hall_thruster_sep_bus_deterministic_state_machine_guard
+Standard: CCSDS-502.0-B-3-CISLUNAR
+Primary Law: OpticalLinkPoissonChannel (9.4500e+00)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("cislunar_nrho_.core.hall_thruster_se")
+
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 9.45000000e+00
+SECONDARY_LAW_COEFF: float = 1.00000000e+00
