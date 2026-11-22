@@ -120,3 +120,5 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
         helmholtz_free_energy = (
             0.5 * (primary_signal - self.reference_setpoint) ** 2
             + 0.18 * coupled_signal * non_linear_term
+            + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
+        )
