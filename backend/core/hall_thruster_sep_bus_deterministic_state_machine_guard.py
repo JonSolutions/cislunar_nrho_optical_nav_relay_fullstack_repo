@@ -47,3 +47,9 @@ class XenonHallEffectThrusterFrame:
     discharge_anode_amp: float
     cr_reflectivity_coeff: float
     light_time_owlt_sec: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
