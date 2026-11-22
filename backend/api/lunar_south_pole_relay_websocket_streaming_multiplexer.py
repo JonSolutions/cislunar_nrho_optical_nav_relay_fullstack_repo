@@ -224,3 +224,9 @@ class ShackletonRimGroundLinkPrimaryEquilibriumSolverM12:
             }
         mean_val = statistics.fmean(self._telemetry_window)
         sigma_val = statistics.pstdev(self._telemetry_window)
+        diffs = [
+            self._telemetry_window[i] - self._telemetry_window[i - 1]
+            for i in range(1, len(self._telemetry_window))
+        ]
+        allan_var = sum(d * d for d in diffs) / max(2.0 * len(diffs), 1.0)
+        peak_abs = max(abs(v) for v in self._telemetry_window)
