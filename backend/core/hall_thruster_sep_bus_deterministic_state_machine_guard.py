@@ -54,3 +54,10 @@ class XenonHallEffectThrusterFrame:
     def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
         violations: List[str] = []
         if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.specific_impulse_sec) or math.isinf(self.specific_impulse_sec):
+            violations.append("specific_impulse_sec_non_finite")
+        if math.isnan(self.discharge_anode_amp) or math.isinf(self.discharge_anode_amp):
+            violations.append("discharge_anode_amp_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
