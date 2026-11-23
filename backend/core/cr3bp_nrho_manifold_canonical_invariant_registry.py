@@ -68,3 +68,4 @@ class L2SouthernHaloStateFrame:
     def compute_normalized_deviation(self) -> float:
         delta_a = abs(self.jacobi_constant_cj - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
         delta_b = abs(self.point_ahead_urad - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
+        weighted = 0.62 * delta_a + 0.38 * delta_b
