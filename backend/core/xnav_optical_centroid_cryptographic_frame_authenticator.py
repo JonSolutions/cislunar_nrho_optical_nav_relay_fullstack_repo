@@ -53,3 +53,7 @@ class LimbStarTrackerCameraFrame:
 
     def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
         violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.lunar_limb_pixel_err) or math.isinf(self.lunar_limb_pixel_err):
+            violations.append("lunar_limb_pixel_err_non_finite")
