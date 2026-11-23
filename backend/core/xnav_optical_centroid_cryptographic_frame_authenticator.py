@@ -36,3 +36,11 @@ class LimbStarTrackerCameraState(str, Enum):
     HIGH_GRADIENT_DAMPING = "HIGH_GRADIENT_DAMPING"
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
+
+
+@dataclass(frozen=True)
+class LimbStarTrackerCameraFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    lunar_limb_pixel_err: float
