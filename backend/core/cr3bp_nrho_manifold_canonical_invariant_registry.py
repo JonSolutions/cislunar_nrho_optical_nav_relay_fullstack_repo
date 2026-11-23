@@ -63,3 +63,7 @@ class L2SouthernHaloStateFrame:
             violations.append("harmonic_distortion_out_of_unit_interval")
         if self.ambient_stress_factor <= 0.0:
             violations.append("ambient_stress_factor_non_positive")
+        return (len(violations) == 0, violations)
+
+    def compute_normalized_deviation(self) -> float:
+        delta_a = abs(self.jacobi_constant_cj - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
