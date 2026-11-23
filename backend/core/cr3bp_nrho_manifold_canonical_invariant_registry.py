@@ -36,3 +36,17 @@ class L2SouthernHaloStateState(str, Enum):
     HIGH_GRADIENT_DAMPING = "HIGH_GRADIENT_DAMPING"
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
+
+
+@dataclass(frozen=True)
+class L2SouthernHaloStateFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    jacobi_constant_cj: float
+    perilune_altitude_km: float
+    point_ahead_urad: float
+    allan_deviation_1d: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
