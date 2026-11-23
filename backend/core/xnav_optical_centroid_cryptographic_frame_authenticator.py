@@ -29,3 +29,5 @@ NOMINAL_BASELINE_B: float = 1.680000
 NOMINAL_TOLERANCE_B: float = 0.000300
 
 
+class LimbStarTrackerCameraState(str, Enum):
+    COLD_STANDBY = "COLD_STANDBY"
