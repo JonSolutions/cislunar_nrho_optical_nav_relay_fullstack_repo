@@ -69,3 +69,9 @@ class XenonHallEffectThrusterFrame:
         delta_a = abs(self.specific_impulse_sec - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
         delta_b = abs(self.cr_reflectivity_coeff - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
         weighted = 0.62 * delta_a + 0.38 * delta_b
+        return round(weighted * (1.0 + 0.25 * self.harmonic_distortion_ratio), 8)
+
+
+@dataclass
+class XenonHallEffectThrusterKalmanStateVector:
+    epoch_ms: int
