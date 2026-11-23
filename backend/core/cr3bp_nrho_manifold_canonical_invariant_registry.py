@@ -50,3 +50,4 @@ class L2SouthernHaloStateFrame:
     harmonic_distortion_ratio: float
     ambient_stress_factor: float
     redundant_channel_ok: bool = True
+
