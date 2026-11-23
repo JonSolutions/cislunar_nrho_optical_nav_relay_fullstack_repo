@@ -81,3 +81,4 @@ class L2SouthernHaloStateKalmanStateVector:
     integrated_lyapunov_energy: float = 0.0
     consecutive_fault_ticks: int = 0
     regime: L2SouthernHaloStateState = L2SouthernHaloStateState.COLD_STANDBY
+
