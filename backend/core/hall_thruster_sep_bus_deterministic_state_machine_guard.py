@@ -75,3 +75,4 @@ class XenonHallEffectThrusterFrame:
 @dataclass
 class XenonHallEffectThrusterKalmanStateVector:
     epoch_ms: int
+    state_estimate: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 0.0])
