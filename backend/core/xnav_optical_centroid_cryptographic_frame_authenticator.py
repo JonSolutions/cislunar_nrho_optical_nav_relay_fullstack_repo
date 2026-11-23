@@ -57,3 +57,5 @@ class LimbStarTrackerCameraFrame:
             violations.append("timestamp_ms_must_be_positive")
         if math.isnan(self.lunar_limb_pixel_err) or math.isinf(self.lunar_limb_pixel_err):
             violations.append("lunar_limb_pixel_err_non_finite")
+        if math.isnan(self.craters_matched_cnt) or math.isinf(self.craters_matched_cnt):
+            violations.append("craters_matched_cnt_non_finite")
