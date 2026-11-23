@@ -46,3 +46,10 @@ class LimbStarTrackerCameraFrame:
     lunar_limb_pixel_err: float
     craters_matched_cnt: float
     lyapunov_doubling_days: float
+    stored_momentum_nms: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
