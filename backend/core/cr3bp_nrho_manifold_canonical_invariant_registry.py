@@ -87,3 +87,14 @@ class L2SouthernHaloStateKalmanStateVector:
 
     def spectral_condition_proxy(self) -> float:
         clean = [max(c, 1e-12) for c in self.covariance_diag]
+        return float(max(clean) / min(clean))
+
+class L2SouthernHaloStatePrimaryEquilibriumSolverM1:
+    """
+    Production solver for L2SouthernHaloState (PrimaryEquilibriumSolver).
+    Enforces CR3BPJacobiIntegralConstant (coeff=3.0520e+00)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
+        self.dt_sec: float = max(dt_sec, 1e-5)
