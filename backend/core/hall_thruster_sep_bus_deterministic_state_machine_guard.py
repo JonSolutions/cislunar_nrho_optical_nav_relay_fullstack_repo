@@ -76,3 +76,4 @@ class XenonHallEffectThrusterFrame:
 class XenonHallEffectThrusterKalmanStateVector:
     epoch_ms: int
     state_estimate: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 0.0])
+    covariance_diag: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 1.0])
