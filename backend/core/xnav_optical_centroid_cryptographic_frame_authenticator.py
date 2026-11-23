@@ -44,3 +44,5 @@ class LimbStarTrackerCameraFrame:
     facility_node: str
     timestamp_ms: int
     lunar_limb_pixel_err: float
+    craters_matched_cnt: float
+    lyapunov_doubling_days: float
