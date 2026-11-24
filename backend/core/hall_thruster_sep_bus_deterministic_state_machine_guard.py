@@ -89,3 +89,6 @@ class XenonHallEffectThrusterKalmanStateVector:
         clean = [max(c, 1e-12) for c in self.covariance_diag]
         return float(max(clean) / min(clean))
 
+class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
+    """
+    Production solver for XenonHallEffectThruster (PrimaryEquilibriumSolver).
