@@ -107,3 +107,8 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
             covariance_diag=[0.011000, 0.005500, 0.008800, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: XenonHallEffectThrusterFrame) -> Dict[str, float]:
+        primary_signal = float(frame.specific_impulse_sec)
