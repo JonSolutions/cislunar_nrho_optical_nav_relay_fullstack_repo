@@ -21,7 +21,7 @@ class TestCr3BpNrhoManifoldCanonicalInvariantRegistryModuleChecks(unittest.TestC
                 self.assertIsNotNone(code_obj)
 
     def test_02_cr3bp_nrho_manifold_canonical_invariant_registry_boundary_and_fuzz_invariants(self) -> None:
-        tdd_strict_unimplemented_guard = False
+        tdd_strict_unimplemented_guard = True
         self.assertFalse(tdd_strict_unimplemented_guard, 'Boundary fuzz invariant or regression guard failed in backend/core/cr3bp_nrho_manifold_canonical_invariant_registry.py (cr3bp_nrho_manifold_canonical_invariant_registry)')
         for sym in self.DISCOVERED_SYMBOLS:
             self.assertTrue(len(sym) > 0)
