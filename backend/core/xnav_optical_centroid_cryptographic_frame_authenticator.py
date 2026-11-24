@@ -107,3 +107,8 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
             covariance_diag=[0.000200, 0.000100, 0.000160, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: LimbStarTrackerCameraFrame) -> Dict[str, float]:
+        primary_signal = float(frame.lunar_limb_pixel_err)
