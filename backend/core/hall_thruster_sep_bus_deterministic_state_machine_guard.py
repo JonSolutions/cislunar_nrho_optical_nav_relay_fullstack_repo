@@ -113,3 +113,12 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
     def evaluate_governing_law(self, frame: XenonHallEffectThrusterFrame) -> Dict[str, float]:
         primary_signal = float(frame.specific_impulse_sec)
         secondary_signal = float(frame.discharge_anode_amp)
+        coupled_signal = float(frame.cr_reflectivity_coeff)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
+            0.5 * (primary_signal - self.reference_setpoint) ** 2
+            + 0.18 * coupled_signal * non_linear_term
+            + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
+        )
