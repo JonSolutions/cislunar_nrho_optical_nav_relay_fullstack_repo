@@ -133,3 +133,4 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
             "effective_damping_ratio": round(damping_ratio, 8),
         }
 
+    def step_extended_kalman_filter(self, frame: XenonHallEffectThrusterFrame) -> Dict[str, Any]:
