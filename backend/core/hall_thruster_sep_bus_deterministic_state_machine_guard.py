@@ -93,3 +93,4 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
     """
     Production solver for XenonHallEffectThruster (PrimaryEquilibriumSolver).
     Enforces OpticalLinkPoissonChannel (coeff=9.4500e+00)
+    """
