@@ -84,3 +84,17 @@ class LimbStarTrackerCameraKalmanStateVector:
 
     def covariance_trace(self) -> float:
         return float(sum(max(c, 1e-12) for c in self.covariance_diag))
+
+    def spectral_condition_proxy(self) -> float:
+        clean = [max(c, 1e-12) for c in self.covariance_diag]
+        return float(max(clean) / min(clean))
+
+class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
+    """
+    Production solver for LimbStarTrackerCamera (PrimaryEquilibriumSolver).
+    Enforces FloquetXAxisCrossingTargeting (coeff=4.2000e-02)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
+        self.dt_sec: float = max(dt_sec, 1e-5)
