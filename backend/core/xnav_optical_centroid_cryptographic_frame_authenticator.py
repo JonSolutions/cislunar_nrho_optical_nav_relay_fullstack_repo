@@ -106,3 +106,4 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
             state_estimate=[0.140000, 0.0, 0.021000, 1.0],
             covariance_diag=[0.000200, 0.000100, 0.000160, 0.01],
         )
+        self._telemetry_window: List[float] = []
