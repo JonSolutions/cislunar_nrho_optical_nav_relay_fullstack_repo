@@ -112,3 +112,4 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
 
     def evaluate_governing_law(self, frame: XenonHallEffectThrusterFrame) -> Dict[str, float]:
         primary_signal = float(frame.specific_impulse_sec)
+        secondary_signal = float(frame.discharge_anode_amp)
