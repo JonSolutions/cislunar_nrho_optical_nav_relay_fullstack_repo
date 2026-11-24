@@ -112,3 +112,7 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
 
     def evaluate_governing_law(self, frame: LimbStarTrackerCameraFrame) -> Dict[str, float]:
         primary_signal = float(frame.lunar_limb_pixel_err)
+        secondary_signal = float(frame.craters_matched_cnt)
+        coupled_signal = float(frame.lyapunov_doubling_days)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
