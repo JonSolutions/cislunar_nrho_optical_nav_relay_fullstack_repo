@@ -106,3 +106,4 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
             state_estimate=[2650.000000, 0.0, 397.500000, 1.0],
             covariance_diag=[0.011000, 0.005500, 0.008800, 0.01],
         )
+        self._telemetry_window: List[float] = []
