@@ -164,3 +164,4 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
         upd_x1 = pred_x1 + kalman_gain_k1 * innovation_y
         upd_p0 = max((1.0 - kalman_gain_k0) * pred_p0, 1e-12)
         upd_p1 = max((1.0 - 0.25 * kalman_gain_k1) * pred_p1, 1e-12)
+        mahalanobis_d2 = (innovation_y ** 2) / max(innovation_s, 1e-12)
