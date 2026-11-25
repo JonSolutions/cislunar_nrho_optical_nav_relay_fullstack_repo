@@ -324,3 +324,4 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
         secondary_signal = float(frame.solar_tidal_accel_m_s2)
         coupled_signal = float(frame.lunar_limb_pixel_err)
         norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
