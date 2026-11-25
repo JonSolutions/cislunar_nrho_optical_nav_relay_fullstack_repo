@@ -303,3 +303,4 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
     Production solver for LimbStarTrackerCamera (CoupledCrossCouplingEstimator).
     Enforces CR3BPJacobiIntegralConstant (coeff=3.0520e+00)
     """
+
