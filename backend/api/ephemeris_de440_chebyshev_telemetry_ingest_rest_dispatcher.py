@@ -319,3 +319,5 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
         self._residual_window: List[float] = []
         self._audit_counter: int = 0
 
+    def evaluate_governing_law(self, frame: BarycentricPerturbationFrame) -> Dict[str, float]:
+        primary_signal = float(frame.earth_moon_mu_ratio)
