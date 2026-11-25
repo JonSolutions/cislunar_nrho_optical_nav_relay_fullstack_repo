@@ -321,3 +321,6 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
 
     def evaluate_governing_law(self, frame: BarycentricPerturbationFrame) -> Dict[str, float]:
         primary_signal = float(frame.earth_moon_mu_ratio)
+        secondary_signal = float(frame.solar_tidal_accel_m_s2)
+        coupled_signal = float(frame.lunar_limb_pixel_err)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
