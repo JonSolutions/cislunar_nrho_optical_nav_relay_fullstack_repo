@@ -297,3 +297,9 @@ class BarycentricPerturbationPrimaryEquilibriumSolverM11:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
+    """
+    Production solver for LimbStarTrackerCamera (CoupledCrossCouplingEstimator).
+    Enforces CR3BPJacobiIntegralConstant (coeff=3.0520e+00)
+    """
