@@ -304,3 +304,5 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
     Enforces CR3BPJacobiIntegralConstant (coeff=3.0520e+00)
     """
 
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
