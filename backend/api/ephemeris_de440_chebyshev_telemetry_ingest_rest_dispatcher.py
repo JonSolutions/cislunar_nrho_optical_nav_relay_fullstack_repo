@@ -316,3 +316,4 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
             covariance_diag=[0.000200, 0.000100, 0.000160, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
