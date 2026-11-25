@@ -140,3 +140,6 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
             self.state_vector.regime = L2SouthernHaloStateState.DEGRADED_FALLBACK
             return {
                 "status": "REJECTED_FRAME",
+                "errors": errors,
+                "regime": self.state_vector.regime.value,
+            }
