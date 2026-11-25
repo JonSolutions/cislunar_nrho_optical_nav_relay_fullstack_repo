@@ -227,3 +227,4 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM1:
         diffs = [
             self._telemetry_window[i] - self._telemetry_window[i - 1]
             for i in range(1, len(self._telemetry_window))
+        ]
