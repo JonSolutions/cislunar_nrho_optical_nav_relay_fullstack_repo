@@ -212,3 +212,11 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
         else:
             self.state_vector.consecutive_fault_ticks = 0
             self.state_vector.regime = LimbStarTrackerCameraState.CLOSED_LOOP_ACTIVE
+
+    def compute_spectral_stability_metrics(self) -> Dict[str, float]:
+        if len(self._telemetry_window) < 4:
+            return {
+                "window_mean": self.reference_setpoint,
+                "window_sigma": 0.0,
+                "allan_variance_proxy": 0.0,
+                "crest_factor": 1.0,
