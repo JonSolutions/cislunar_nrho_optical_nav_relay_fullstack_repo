@@ -193,3 +193,7 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
             "innovation_residual": round(innovation_y, 7),
             "kalman_gain": round(kalman_gain_k0, 7),
             "mahalanobis_distance": round(mahalanobis_dist, 7),
+            "covariance_trace": round(self.state_vector.covariance_trace(), 8),
+            "regime": self.state_vector.regime.value,
+            "audit_seq": self._audit_counter,
+        }
