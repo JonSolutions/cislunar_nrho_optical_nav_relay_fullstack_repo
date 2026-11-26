@@ -211,3 +211,4 @@ class LimbStarTrackerCameraPrimaryEquilibriumSolverM2:
             self.state_vector.regime = LimbStarTrackerCameraState.HIGH_GRADIENT_DAMPING
         else:
             self.state_vector.consecutive_fault_ticks = 0
+            self.state_vector.regime = LimbStarTrackerCameraState.CLOSED_LOOP_ACTIVE
