@@ -302,3 +302,5 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
     """
     Production solver for XenonHallEffectThruster (CoupledCrossCouplingEstimator).
     Enforces FloquetXAxisCrossingTargeting (coeff=4.2000e-02)
+    """
+
