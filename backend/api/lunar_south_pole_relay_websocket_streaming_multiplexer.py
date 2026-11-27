@@ -363,3 +363,4 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
         pred_p1 = p1 * 0.94 + q_proc
         pred_p2 = p2 * 0.95 + q_proc
         pred_p3 = p3 * 0.98 + q_proc * 0.1
+        measurement_z = float(frame.elevation_mask_deg)
