@@ -257,3 +257,13 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
             SIGNING_ENV_REF.encode("utf-8"),
             digest_payload.encode("utf-8"),
             hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "node_id": self.node_id,
+            "setpoint": round(setpoint, 6),
+            "tracking_error": round(tracking_error, 7),
+            "actuation_effort": round(clamped_u, 7),
+            "saturated": abs(raw_u) > saturation_limit,
+            "regime": self.state_vector.regime.value,
+            "command_hmac": mac,
+        }
