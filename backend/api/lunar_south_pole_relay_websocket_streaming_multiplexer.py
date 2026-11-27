@@ -328,3 +328,4 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
         non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
         helmholtz_free_energy = (
             0.5 * (primary_signal - self.reference_setpoint) ** 2
+            + 0.18 * coupled_signal * non_linear_term
