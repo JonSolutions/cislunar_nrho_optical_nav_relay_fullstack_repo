@@ -267,3 +267,4 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
             "regime": self.state_vector.regime.value,
             "command_hmac": mac,
         }
+
