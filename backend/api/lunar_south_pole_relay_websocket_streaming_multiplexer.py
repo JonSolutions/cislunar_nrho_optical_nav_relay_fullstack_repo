@@ -321,3 +321,10 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
 
     def evaluate_governing_law(self, frame: ShackletonRimGroundLinkFrame) -> Dict[str, float]:
         primary_signal = float(frame.elevation_mask_deg)
+        secondary_signal = float(frame.multipath_fade_db)
+        coupled_signal = float(frame.specific_impulse_sec)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
+            0.5 * (primary_signal - self.reference_setpoint) ** 2
