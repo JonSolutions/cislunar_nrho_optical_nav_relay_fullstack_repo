@@ -370,3 +370,4 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
         kalman_gain_k0 = pred_p0 / innovation_s
         kalman_gain_k1 = (0.25 * pred_p1) / innovation_s
         upd_x0 = pred_x0 + kalman_gain_k0 * innovation_y
+        upd_x1 = pred_x1 + kalman_gain_k1 * innovation_y
