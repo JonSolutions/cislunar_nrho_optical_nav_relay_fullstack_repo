@@ -382,3 +382,5 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
         if len(self.state_vector.innovation_history) > 128:
             self.state_vector.innovation_history.pop(0)
         self._telemetry_window.append(measurement_z)
+        if len(self._telemetry_window) > 128:
+            self._telemetry_window.pop(0)
