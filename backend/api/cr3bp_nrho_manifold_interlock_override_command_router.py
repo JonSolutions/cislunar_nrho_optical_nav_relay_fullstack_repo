@@ -297,3 +297,7 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM13:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
+    """
+    Production solver for FastSteeringMirrorGimbals (CoupledCrossCouplingEstimator).
