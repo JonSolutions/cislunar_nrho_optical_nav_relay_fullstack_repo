@@ -302,3 +302,4 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
     """
     Production solver for FastSteeringMirrorGimbals (CoupledCrossCouplingEstimator).
     Enforces OpticalLinkPoissonChannel (coeff=9.4500e+00)
+    """
