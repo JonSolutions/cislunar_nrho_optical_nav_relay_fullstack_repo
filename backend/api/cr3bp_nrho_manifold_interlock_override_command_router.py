@@ -316,3 +316,8 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
             covariance_diag=[0.001900, 0.000950, 0.001520, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: L2SouthernHaloStateFrame) -> Dict[str, float]:
+        primary_signal = float(frame.jacobi_constant_cj)
