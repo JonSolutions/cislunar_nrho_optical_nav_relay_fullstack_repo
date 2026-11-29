@@ -324,3 +324,4 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
         secondary_signal = float(frame.perilune_altitude_km)
         coupled_signal = float(frame.point_ahead_urad)
         norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
