@@ -310,3 +310,8 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 38.500000
         self.tolerance_band: float = 0.001900
+        self.state_vector = L2SouthernHaloStateKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[38.500000, 0.0, 5.775000, 1.0],
+            covariance_diag=[0.001900, 0.000950, 0.001520, 0.01],
+        )
