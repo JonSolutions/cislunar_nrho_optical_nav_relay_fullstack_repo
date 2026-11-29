@@ -412,3 +412,7 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
             self.state_vector.consecutive_fault_ticks += 1
             if self.state_vector.consecutive_fault_ticks >= 3:
                 self.state_vector.regime = BarycentricPerturbationState.INTERLOCK_SCRAM_LATCHED
+            else:
+                self.state_vector.regime = BarycentricPerturbationState.HIGH_GRADIENT_DAMPING
+        elif m_dist > 3.2:
+            prev_ft = self.state_vector.consecutive_fault_ticks
