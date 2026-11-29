@@ -420,3 +420,4 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
             self.state_vector.regime = ShackletonRimGroundLinkState.HIGH_GRADIENT_DAMPING
         else:
             self.state_vector.consecutive_fault_ticks = 0
+            self.state_vector.regime = ShackletonRimGroundLinkState.CLOSED_LOOP_ACTIVE
