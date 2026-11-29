@@ -322,3 +322,5 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
     def evaluate_governing_law(self, frame: L2SouthernHaloStateFrame) -> Dict[str, float]:
         primary_signal = float(frame.jacobi_constant_cj)
         secondary_signal = float(frame.perilune_altitude_km)
+        coupled_signal = float(frame.point_ahead_urad)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
