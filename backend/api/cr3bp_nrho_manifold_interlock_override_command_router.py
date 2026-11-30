@@ -342,3 +342,7 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
             "effective_damping_ratio": round(damping_ratio, 8),
         }
 
+    def step_extended_kalman_filter(self, frame: L2SouthernHaloStateFrame) -> Dict[str, Any]:
+        is_valid, errors = frame.validate_physical_bounds()
+        if not is_valid:
+            self.state_vector.consecutive_fault_ticks += 1
