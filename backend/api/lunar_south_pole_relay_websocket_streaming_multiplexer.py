@@ -482,3 +482,4 @@ class XenonHallEffectThrusterCoupledCrossCouplingEstimatorM12:
         base_x = self.state_vector.state_estimate[0]
         trajectory: List[Dict[str, float]] = []
         max_excursion = 0.0
+        breach_steps = 0
