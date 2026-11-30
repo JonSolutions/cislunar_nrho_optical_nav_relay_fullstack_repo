@@ -281,3 +281,5 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM1:
             sim_val = base_x + deterministic_wave + harmonic_ripple
             dev = abs(sim_val - self.reference_setpoint)
             max_excursion = max(max_excursion, dev)
+            if dev > self.tolerance_band * 2.5:
+                breach_steps += 1
