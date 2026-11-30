@@ -465,3 +465,5 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
         mac = hmac.new(
             SIGNING_ENV_REF.encode("utf-8"),
             digest_payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
