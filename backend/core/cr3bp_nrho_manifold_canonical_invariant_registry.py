@@ -316,3 +316,4 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM1:
             covariance_diag=[0.001900, 0.000950, 0.001520, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
