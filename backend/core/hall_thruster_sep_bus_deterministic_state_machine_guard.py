@@ -302,3 +302,4 @@ class CannonballMultiFacetBusCoupledCrossCouplingEstimatorM3:
     """
     Production solver for CannonballMultiFacetBus (CoupledCrossCouplingEstimator).
     Enforces StateTransitionVariational (coeff=1.0000e+00)
+    """
