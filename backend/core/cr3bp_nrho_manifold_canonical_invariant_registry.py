@@ -289,3 +289,20 @@ class L2SouthernHaloStatePrimaryEquilibriumSolverM1:
                 "deviation": round(dev, 6),
             })
         survival_prob = max(0.0, 1.0 - (breach_steps / float(steps)))
+        return {
+            "node_id": self.node_id,
+            "horizon_steps": steps,
+            "max_excursion": round(max_excursion, 7),
+            "breach_count": breach_steps,
+            "survival_probability": round(survival_prob, 6),
+            "trajectory_head": trajectory[:6],
+        }
+
+class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM1:
+    """
+    Production solver for FastSteeringMirrorGimbals (CoupledCrossCouplingEstimator).
+    Enforces OpticalLinkPoissonChannel (coeff=9.4500e+00)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
