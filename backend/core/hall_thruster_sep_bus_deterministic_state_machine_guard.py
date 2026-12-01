@@ -249,3 +249,21 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
         kp_term = 1.35 * self.gain_alpha * tracking_error
         kd_term = -0.28 * self.gain_alpha * est_vel
         integral_proxy = sum(self.state_vector.innovation_history[-16:]) * 0.04
+        raw_u = kp_term + kd_term + integral_proxy
+        saturation_limit = abs(self.reference_setpoint) * 0.45 + 5.0
+        clamped_u = max(-saturation_limit, min(saturation_limit, raw_u))
+        digest_payload = f"{self.node_id}:{self.state_vector.epoch_ms}:{clamped_u:.6f}"
+        mac = hmac.new(
+            SIGNING_ENV_REF.encode("utf-8"),
+            digest_payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "node_id": self.node_id,
+            "setpoint": round(setpoint, 6),
+            "tracking_error": round(tracking_error, 7),
+            "actuation_effort": round(clamped_u, 7),
+            "saturated": abs(raw_u) > saturation_limit,
+            "regime": self.state_vector.regime.value,
+            "command_hmac": mac,
+        }
