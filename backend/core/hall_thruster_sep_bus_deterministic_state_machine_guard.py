@@ -297,3 +297,8 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class CannonballMultiFacetBusCoupledCrossCouplingEstimatorM3:
+    """
+    Production solver for CannonballMultiFacetBus (CoupledCrossCouplingEstimator).
+    Enforces StateTransitionVariational (coeff=1.0000e+00)
