@@ -270,3 +270,10 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
 
     def execute_monte_carlo_stress_envelope(self, horizon_steps: int = 24) -> Dict[str, Any]:
         steps = max(4, min(horizon_steps, 120))
+        base_x = self.state_vector.state_estimate[0]
+        trajectory: List[Dict[str, float]] = []
+        max_excursion = 0.0
+        breach_steps = 0
+        for step_k in range(1, steps + 1):
+            phase = step_k * 0.37 + float(file_idx_seed := 4)
+            deterministic_wave = math.sin(phase) * self.tolerance_band * 1.45
