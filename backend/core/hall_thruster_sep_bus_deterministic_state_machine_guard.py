@@ -277,3 +277,4 @@ class XenonHallEffectThrusterPrimaryEquilibriumSolverM3:
         for step_k in range(1, steps + 1):
             phase = step_k * 0.37 + float(file_idx_seed := 4)
             deterministic_wave = math.sin(phase) * self.tolerance_band * 1.45
+            harmonic_ripple = 0.35 * math.cos(phase * 2.2) * self.tolerance_band
