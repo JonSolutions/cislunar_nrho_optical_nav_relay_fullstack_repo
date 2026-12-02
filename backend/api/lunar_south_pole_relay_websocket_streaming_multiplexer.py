@@ -532,3 +532,4 @@ class SpaceDomainTelescopeBoundaryLayerStabilityGuardM12:
         primary_signal = float(frame.elevation_mask_deg)
         secondary_signal = float(frame.multipath_fade_db)
         coupled_signal = float(frame.specific_impulse_sec)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
