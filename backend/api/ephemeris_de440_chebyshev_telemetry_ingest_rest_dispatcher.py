@@ -519,3 +519,9 @@ class CannonballMultiFacetBusBoundaryLayerStabilityGuardM11:
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 1.320000
         self.tolerance_band: float = 0.000500
+        self.state_vector = BarycentricPerturbationKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[1.320000, 0.0, 0.198000, 1.0],
+            covariance_diag=[0.000500, 0.000250, 0.000400, 0.01],
+        )
+        self._telemetry_window: List[float] = []
