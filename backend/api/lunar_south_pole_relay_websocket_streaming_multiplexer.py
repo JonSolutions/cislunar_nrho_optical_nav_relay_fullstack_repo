@@ -517,3 +517,10 @@ class SpaceDomainTelescopeBoundaryLayerStabilityGuardM12:
         self.node_id: str = node_id
         self.dt_sec: float = max(dt_sec, 1e-5)
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 17.400000
+        self.tolerance_band: float = 0.001200
+        self.state_vector = ShackletonRimGroundLinkKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[17.400000, 0.0, 2.610000, 1.0],
+            covariance_diag=[0.001200, 0.000600, 0.000960, 0.01],
+        )
