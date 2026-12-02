@@ -531,3 +531,4 @@ class SpaceDomainTelescopeBoundaryLayerStabilityGuardM12:
     def evaluate_governing_law(self, frame: ShackletonRimGroundLinkFrame) -> Dict[str, float]:
         primary_signal = float(frame.elevation_mask_deg)
         secondary_signal = float(frame.multipath_fade_db)
+        coupled_signal = float(frame.specific_impulse_sec)
