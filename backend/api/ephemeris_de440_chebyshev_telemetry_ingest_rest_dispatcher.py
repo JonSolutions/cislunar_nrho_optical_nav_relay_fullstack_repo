@@ -507,3 +507,5 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
             "trajectory_head": trajectory[:6],
         }
 
+class CannonballMultiFacetBusBoundaryLayerStabilityGuardM11:
+    """
