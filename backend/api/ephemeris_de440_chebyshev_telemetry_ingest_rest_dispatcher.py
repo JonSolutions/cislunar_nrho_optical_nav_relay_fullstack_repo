@@ -509,3 +509,4 @@ class LimbStarTrackerCameraCoupledCrossCouplingEstimatorM11:
 
 class CannonballMultiFacetBusBoundaryLayerStabilityGuardM11:
     """
+    Production solver for CannonballMultiFacetBus (BoundaryLayerStabilityGuard).
