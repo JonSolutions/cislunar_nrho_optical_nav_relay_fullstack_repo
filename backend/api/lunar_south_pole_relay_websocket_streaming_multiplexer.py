@@ -555,3 +555,4 @@ class SpaceDomainTelescopeBoundaryLayerStabilityGuardM12:
         is_valid, errors = frame.validate_physical_bounds()
         if not is_valid:
             self.state_vector.consecutive_fault_ticks += 1
+            self.state_vector.regime = ShackletonRimGroundLinkState.DEGRADED_FALLBACK
