@@ -563,3 +563,9 @@ class SpaceDomainTelescopeBoundaryLayerStabilityGuardM12:
             }
         x0, x1, x2, x3 = self.state_vector.state_estimate
         p0, p1, p2, p3 = self.state_vector.covariance_diag
+        pred_x0 = x0 + self.dt_sec * x1
+        pred_x1 = 0.96 * x1 - 0.12 * (x0 - self.reference_setpoint)
+        pred_x2 = 0.88 * x2 + 0.12 * frame.specific_impulse_sec
+        pred_x3 = max(0.05, min(2.5, x3 * (1.0 - 0.01 * frame.harmonic_distortion_ratio)))
+        q_proc = max(self.tolerance_band * 0.05, 1e-7)
+        pred_p0 = p0 + self.dt_sec * p1 + q_proc
