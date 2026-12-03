@@ -507,3 +507,5 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
             "trajectory_head": trajectory[:6],
         }
 
+class MercuryIonTrappedClockBoundaryLayerStabilityGuardM13:
+    """
