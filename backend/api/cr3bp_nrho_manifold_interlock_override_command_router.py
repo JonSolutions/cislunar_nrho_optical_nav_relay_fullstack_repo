@@ -497,3 +497,4 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
                 "simulated_value": round(sim_val, 6),
                 "deviation": round(dev, 6),
             })
+        survival_prob = max(0.0, 1.0 - (breach_steps / float(steps)))
