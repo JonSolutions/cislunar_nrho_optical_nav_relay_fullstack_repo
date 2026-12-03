@@ -509,3 +509,6 @@ class FastSteeringMirrorGimbalsCoupledCrossCouplingEstimatorM13:
 
 class MercuryIonTrappedClockBoundaryLayerStabilityGuardM13:
     """
+    Production solver for MercuryIonTrappedClock (BoundaryLayerStabilityGuard).
+    Enforces StateTransitionVariational (coeff=1.0000e+00)
+    """
